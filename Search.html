@@ -14,12 +14,12 @@
 
     <section class="navlinksMid">
       <div class="cog-wrapper">
-        <button id="cogBtn">⚙️</button>
+        <button id="cogbutton">⚙️</button>
         <div class="cog-dropdown" id="cogDropdown">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="politics">🏛️ Politics</button>
-          <button class="filter-btn" data-filter="sports">🏈 Sports</button>
-          <button class="filter-btn" data-filter="technology">💻 Technology</button>
+          <button class="filter-button active" data-filter="all">All</button>
+          <button class="filter-button" data-filter="politics">🏛️ Politics</button>
+          <button class="filter-button" data-filter="sports">🏈 Sports</button>
+          <button class="filter-button" data-filter="technology">💻 Technology</button>
         </div>
       </div>
       <button>Search</button>
@@ -82,10 +82,10 @@
 
   <script>
     // Cog dropdown toggle
-    var cogBtn = document.getElementById('cogBtn');
+    var cogbutton = document.getElementById('cogbutton');
     var cogDropdown = document.getElementById('cogDropdown');
 
-    cogBtn.addEventListener('click', function(e) {
+    cogbutton.addEventListener('click', function(e) {
       e.stopPropagation();
       cogDropdown.classList.toggle('open');
     });
@@ -95,16 +95,16 @@
     });
 
     // Category filter
-    document.querySelectorAll('.filter-btn').forEach(function(btn) {
-      btn.addEventListener('click', function(e) {
+    document.querySelectorAll('.filter-button').forEach(function(button) {
+      button.addEventListener('click', function(e) {
         e.stopPropagation();
 
-        document.querySelectorAll('.filter-btn').forEach(function(b) {
+        document.querySelectorAll('.filter-button').forEach(function(b) {
           b.classList.remove('active');
         });
-        btn.classList.add('active');
+        button.classList.add('active');
 
-        var filter = btn.dataset.filter;
+        var filter = button.dataset.filter;
 
         document.querySelectorAll('article').forEach(function(article) {
           if (filter === 'all' || article.dataset.category === filter) {
